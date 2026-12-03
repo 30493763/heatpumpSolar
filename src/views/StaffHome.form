@@ -30,23 +30,21 @@
               <EmptySpace pref="106" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
-                      <Component id="lblStaffHome_Title" min="-2" pref="328" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="222" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="102" alignment="1" attributes="0">
                       <Component id="btnStaffHome_Logout" min="-2" pref="100" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
                   </Group>
-                  <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="103" groupAlignment="1" attributes="0">
-                              <Component id="btnStaffHome_AddProduct" alignment="0" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="btnStaffHome_ViewAllOrders" min="-2" pref="200" max="-2" attributes="0"/>
-                              <Component id="btnStaffHome_ModifyProduct1" alignment="1" min="-2" pref="200" max="-2" attributes="0"/>
-                          </Group>
-                          <Component id="lblStaffHome_message" min="-2" pref="209" max="-2" attributes="0"/>
+                  <Group type="102" alignment="1" attributes="0">
+                      <Group type="103" groupAlignment="1" attributes="0">
+                          <Component id="btnStaffHome_SearchSortProducts" min="-2" pref="328" max="-2" attributes="0"/>
+                          <Component id="lblStaffHome_Title" min="-2" pref="328" max="-2" attributes="0"/>
+                          <Component id="btnStaffHome_ViewAllOrders" alignment="1" min="-2" pref="328" max="-2" attributes="0"/>
+                          <Component id="btnStaffHome_ModifyProduct1" alignment="1" min="-2" pref="328" max="-2" attributes="0"/>
+                          <Component id="btnStaffHome_AddProduct" alignment="1" min="-2" pref="328" max="-2" attributes="0"/>
                       </Group>
+                      <EmptySpace min="-2" pref="222" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <Component id="lblStaffHome_message" min="-2" pref="209" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                   </Group>
               </Group>
@@ -63,13 +61,15 @@
               </Group>
               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
               <Component id="lblStaffHome_Title" min="-2" pref="59" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="55" max="-2" attributes="0"/>
+              <Component id="btnStaffHome_SearchSortProducts" min="-2" pref="50" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
               <Component id="btnStaffHome_ViewAllOrders" min="-2" pref="50" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="36" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
               <Component id="btnStaffHome_ModifyProduct1" min="-2" pref="50" max="-2" attributes="0"/>
-              <EmptySpace pref="42" max="32767" attributes="0"/>
+              <EmptySpace pref="34" max="32767" attributes="0"/>
               <Component id="btnStaffHome_AddProduct" min="-2" pref="50" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
               <Component id="lblStaffHome_message" min="-2" pref="40" max="-2" attributes="0"/>
               <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
           </Group>
@@ -139,6 +139,17 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnStaffHome_ModifyProduct1ActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnStaffHome_SearchSortProducts">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="18" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="SEARCH &amp; SORT PRODUCTS"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnStaffHome_SearchSortProductsActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

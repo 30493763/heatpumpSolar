@@ -38,13 +38,13 @@ public class StaffHome extends javax.swing.JFrame {
         btnStaffLoginBack = new javax.swing.JButton();
         lblStaffHome_message = new javax.swing.JLabel();
         btnStaffHome_ModifyProduct1 = new javax.swing.JButton();
+        btnStaffHome_SearchSortProducts = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
 
         btnStaffHome_AddProduct.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnStaffHome_AddProduct.setText("ADD PRODUCT");
-        btnStaffHome_AddProduct.setActionCommand("ADD PRODUCT");
         btnStaffHome_AddProduct.addActionListener(this::btnStaffHome_AddProductActionPerformed);
 
         btnStaffHome_Logout.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -67,6 +67,10 @@ public class StaffHome extends javax.swing.JFrame {
         btnStaffHome_ModifyProduct1.setText("MODIFY PRODUCT");
         btnStaffHome_ModifyProduct1.addActionListener(this::btnStaffHome_ModifyProduct1ActionPerformed);
 
+        btnStaffHome_SearchSortProducts.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnStaffHome_SearchSortProducts.setText("SEARCH & SORT PRODUCTS");
+        btnStaffHome_SearchSortProducts.addActionListener(this::btnStaffHome_SearchSortProductsActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -77,19 +81,18 @@ public class StaffHome extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 106, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(lblStaffHome_Title, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(222, 222, 222))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(btnStaffHome_Logout, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(36, 36, 36))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(54, 54, 54)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(btnStaffHome_AddProduct, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(btnStaffHome_ViewAllOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(btnStaffHome_ModifyProduct1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(lblStaffHome_message, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnStaffHome_SearchSortProducts, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblStaffHome_Title, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnStaffHome_ViewAllOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnStaffHome_ModifyProduct1, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnStaffHome_AddProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(222, 222, 222))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addComponent(lblStaffHome_message, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addContainerGap())))
         );
         layout.setVerticalGroup(
@@ -101,13 +104,15 @@ public class StaffHome extends javax.swing.JFrame {
                     .addComponent(btnStaffHome_Logout, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(24, 24, 24)
                 .addComponent(lblStaffHome_Title, javax.swing.GroupLayout.PREFERRED_SIZE, 59, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(107, 107, 107)
+                .addGap(55, 55, 55)
+                .addComponent(btnStaffHome_SearchSortProducts, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(26, 26, 26)
                 .addComponent(btnStaffHome_ViewAllOrders, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(36, 36, 36)
+                .addGap(39, 39, 39)
                 .addComponent(btnStaffHome_ModifyProduct1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
                 .addComponent(btnStaffHome_AddProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42)
+                .addGap(23, 23, 23)
                 .addComponent(lblStaffHome_message, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(51, 51, 51))
         );
@@ -140,6 +145,10 @@ public class StaffHome extends javax.swing.JFrame {
         this.setVisible(false);
     }//GEN-LAST:event_btnStaffHome_ModifyProduct1ActionPerformed
 
+    private void btnStaffHome_SearchSortProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffHome_SearchSortProductsActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnStaffHome_SearchSortProductsActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -169,6 +178,7 @@ public class StaffHome extends javax.swing.JFrame {
     private javax.swing.JButton btnStaffHome_AddProduct;
     private javax.swing.JButton btnStaffHome_Logout;
     private javax.swing.JButton btnStaffHome_ModifyProduct1;
+    private javax.swing.JButton btnStaffHome_SearchSortProducts;
     private javax.swing.JButton btnStaffHome_ViewAllOrders;
     private javax.swing.JButton btnStaffLoginBack;
     private javax.swing.JLabel lblStaffHome_Title;
