@@ -27,9 +27,11 @@
               <EmptySpace pref="80" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="1" attributes="0">
                   <Component id="lblStaffHome_Title" min="-2" pref="618" max="-2" attributes="0"/>
-                  <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                      <Component id="btn_StaffSearchSort_bubble_sort" min="-2" pref="128" max="-2" attributes="0"/>
-                      <Component id="jScrollPane2" min="-2" pref="612" max="-2" attributes="0"/>
+                  <Component id="jScrollPane2" alignment="1" min="-2" pref="612" max="-2" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="btn_StaffSearchSort_bubble_sort_asc" min="-2" pref="166" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="btn_StaffSearchSort_bubble_sort_desc" min="-2" pref="166" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace min="-2" pref="102" max="-2" attributes="0"/>
@@ -44,7 +46,10 @@
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="jScrollPane2" min="-2" pref="266" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="btn_StaffSearchSort_bubble_sort" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="btn_StaffSearchSort_bubble_sort_asc" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btn_StaffSearchSort_bubble_sort_desc" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
               <EmptySpace pref="168" max="32767" attributes="0"/>
           </Group>
       </Group>
@@ -79,15 +84,26 @@
         </Component>
       </SubComponents>
     </Container>
-    <Component class="javax.swing.JButton" name="btn_StaffSearchSort_bubble_sort">
+    <Component class="javax.swing.JButton" name="btn_StaffSearchSort_bubble_sort_asc">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Bubble SORT"/>
+        <Property name="text" type="java.lang.String" value="Bubble SORT ASC"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_StaffSearchSort_bubble_sortActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_StaffSearchSort_bubble_sort_ascActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btn_StaffSearchSort_bubble_sort_desc">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="14" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Bubble SORT DESC"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_StaffSearchSort_bubble_sort_descActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>

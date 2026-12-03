@@ -52,7 +52,8 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
         lblStaffHome_Title = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         lst_StaffSearchSort = new javax.swing.JList<>();
-        btn_StaffSearchSort_bubble_sort = new javax.swing.JButton();
+        btn_StaffSearchSort_bubble_sort_asc = new javax.swing.JButton();
+        btn_StaffSearchSort_bubble_sort_desc = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,9 +63,13 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
 
         jScrollPane2.setViewportView(lst_StaffSearchSort);
 
-        btn_StaffSearchSort_bubble_sort.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        btn_StaffSearchSort_bubble_sort.setText("Bubble SORT");
-        btn_StaffSearchSort_bubble_sort.addActionListener(this::btn_StaffSearchSort_bubble_sortActionPerformed);
+        btn_StaffSearchSort_bubble_sort_asc.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btn_StaffSearchSort_bubble_sort_asc.setText("Bubble SORT ASC");
+        btn_StaffSearchSort_bubble_sort_asc.addActionListener(this::btn_StaffSearchSort_bubble_sort_ascActionPerformed);
+
+        btn_StaffSearchSort_bubble_sort_desc.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btn_StaffSearchSort_bubble_sort_desc.setText("Bubble SORT DESC");
+        btn_StaffSearchSort_bubble_sort_desc.addActionListener(this::btn_StaffSearchSort_bubble_sort_descActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -74,9 +79,11 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
                 .addContainerGap(80, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(lblStaffHome_Title, javax.swing.GroupLayout.PREFERRED_SIZE, 618, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(btn_StaffSearchSort_bubble_sort, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 612, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 612, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(btn_StaffSearchSort_bubble_sort_asc, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(btn_StaffSearchSort_bubble_sort_desc, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(102, 102, 102))
         );
         layout.setVerticalGroup(
@@ -87,14 +94,16 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 266, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(btn_StaffSearchSort_bubble_sort)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btn_StaffSearchSort_bubble_sort_asc)
+                    .addComponent(btn_StaffSearchSort_bubble_sort_desc))
                 .addContainerGap(168, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btn_StaffSearchSort_bubble_sortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_StaffSearchSort_bubble_sortActionPerformed
+    private void btn_StaffSearchSort_bubble_sort_ascActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_StaffSearchSort_bubble_sort_ascActionPerformed
         // TODO add your handling code here:
         boolean swapped = false;
         do{
@@ -110,7 +119,25 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
         }
         while(swapped == true);
         displayProducts();
-    }//GEN-LAST:event_btn_StaffSearchSort_bubble_sortActionPerformed
+    }//GEN-LAST:event_btn_StaffSearchSort_bubble_sort_ascActionPerformed
+
+    private void btn_StaffSearchSort_bubble_sort_descActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_StaffSearchSort_bubble_sort_descActionPerformed
+        // TODO add your handling code here:
+        boolean swapped = false;
+        do{
+            swapped = false;
+            for (int i = 0; i <= allProducts.size() - 2; i++){ // size minus 2 due to not go to the very end of the array
+                if( allProducts.get(i).getPrice() < allProducts.get(i+1).getPrice()  ){
+                    Product tempProduct = allProducts.get(i);
+                    allProducts.set(i, allProducts.get(i+1));
+                    allProducts.set(i+1,tempProduct);
+                    swapped = true;
+                }
+            }// end of for
+        }
+        while(swapped == true);
+        displayProducts();
+    }//GEN-LAST:event_btn_StaffSearchSort_bubble_sort_descActionPerformed
 
     /**
      * @param args the command line arguments
@@ -138,7 +165,8 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btn_StaffSearchSort_bubble_sort;
+    private javax.swing.JButton btn_StaffSearchSort_bubble_sort_asc;
+    private javax.swing.JButton btn_StaffSearchSort_bubble_sort_desc;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblStaffHome_Title;
     private javax.swing.JList<String> lst_StaffSearchSort;
