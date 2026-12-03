@@ -4,6 +4,11 @@
  */
 package views;
 
+import java.util.ArrayList;
+import javax.swing.DefaultListModel;
+import models.DBManager;
+import models.Product;
+
 /**
  *
  * @author lichi
@@ -12,11 +17,27 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StaffSearchSortProducts.class.getName());
 
+    private ArrayList<Product> allProducts;
     /**
      * Creates new form StaffSearchSortProducts
      */
+    
+        private void displayProducts(){
+        DefaultListModel productsModel = new DefaultListModel();
+        
+        for(Product p : allProducts)
+        {
+            productsModel.addElement(p);
+        }
+        
+        lst_StaffSearchSort.setModel(productsModel);
+    }
     public StaffSearchSortProducts() {
+        DBManager db = new DBManager();
+        allProducts = db.loadProducts();
+        
         initComponents();
+        displayProducts();
     }
 
     /**
@@ -30,7 +51,7 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
 
         lblStaffHome_Title = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        lstAnimals = new javax.swing.JList<>();
+        lst_StaffSearchSort = new javax.swing.JList<>();
         btn_StaffSearchSort_bubble_sort = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -39,7 +60,7 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
         lblStaffHome_Title.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStaffHome_Title.setText("STAFF SEARCH & SORT PRODUCTS");
 
-        jScrollPane2.setViewportView(lstAnimals);
+        jScrollPane2.setViewportView(lst_StaffSearchSort);
 
         btn_StaffSearchSort_bubble_sort.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         btn_StaffSearchSort_bubble_sort.setText("Bubble SORT");
@@ -78,17 +99,17 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
         boolean swapped = false;
         do{
             swapped = false;
-            for (int i = 0; i <= allAnimals.size() - 2; i++){ // size minus 2 due to not go to the very end of the array
-                if( allAnimals.get(i).getAge() > allAnimals.get(i+1).getAge()  ){
-                    Animal tempAnimal = allAnimals.get(i);
-                    allAnimals.set(i, allAnimals.get(i+1));
-                    allAnimals.set(i+1,tempAnimal);
+            for (int i = 0; i <= allProducts.size() - 2; i++){ // size minus 2 due to not go to the very end of the array
+                if( allProducts.get(i).getPrice() > allProducts.get(i+1).getPrice()  ){
+                    Product tempProduct = allProducts.get(i);
+                    allProducts.set(i, allProducts.get(i+1));
+                    allProducts.set(i+1,tempProduct);
                     swapped = true;
                 }
             }// end of for
         }
         while(swapped == true);
-        displayAnimals();
+        displayProducts();
     }//GEN-LAST:event_btn_StaffSearchSort_bubble_sortActionPerformed
 
     /**
@@ -120,6 +141,6 @@ public class StaffSearchSortProducts extends javax.swing.JFrame {
     private javax.swing.JButton btn_StaffSearchSort_bubble_sort;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblStaffHome_Title;
-    private javax.swing.JList<String> lstAnimals;
+    private javax.swing.JList<String> lst_StaffSearchSort;
     // End of variables declaration//GEN-END:variables
 }

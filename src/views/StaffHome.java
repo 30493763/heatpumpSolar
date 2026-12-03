@@ -147,6 +147,9 @@ public class StaffHome extends javax.swing.JFrame {
 
     private void btnStaffHome_SearchSortProductsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStaffHome_SearchSortProductsActionPerformed
         // TODO add your handling code here:
+        StaffSearchSortProducts sssPage = new StaffSearchSortProducts();
+        sssPage.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_btnStaffHome_SearchSortProductsActionPerformed
 
     /**
